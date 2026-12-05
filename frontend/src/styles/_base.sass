@@ -1,19 +1,26 @@
-// Identidade: tinta preta e abacaxi (amarelo e verde) sobre papel de dicionário.
+// Obra de referência: papel claro, tinta quase preta, verde para ações e o amarelo do abacaxi como destaque.
 :root
-    --tinta: #17150f
-    --tinta-suave: #5d584a
-    --papel: #faf6ec
-    --folha: #ffffff
-    --linha: #e4ddca
+    --tinta: #1a1914
+    --tinta-suave: #5c594e
+    --fundo: #f8f7f3
+    --papel: #ffffff
+    --linha: #e5e2d9
+    --linha-forte: #bdb8a8
+    --verde: #1d5c41
+    --verde-escuro: #12422d
+    --verde-claro: #e7f0ea
     --abacaxi: #f2b807
-    --abacaxi-claro: #fdf0c2
-    --verde: #26623a
-    --perigo: #a4271c
-    --raio: 14px
-    --sombra: 0 1px 2px rgba(23, 21, 15, .06), 0 8px 24px rgba(23, 21, 15, .08)
-    --titulo: 'Forum', Georgia, serif
-    --rotulo: 'Bebas Neue', Impact, sans-serif
+    --abacaxi-claro: #fdf1c7
+    --perigo: #a4281c
+    --perigo-claro: #fbeae7
+    --raio: 8px
+    --raio-grande: 14px
+    --sombra: 0 1px 2px rgba(26, 25, 20, .05), 0 10px 30px -12px rgba(26, 25, 20, .18)
+    --serifa: 'Source Serif 4 Variable', Georgia, serif
     --texto: 'Source Sans 3 Variable', system-ui, sans-serif
+    --marca: 'Forum', Georgia, serif
+    --margem: clamp(1rem, 4vw, 2rem)
+    --largura: 74rem
 
 *, *::before, *::after
     box-sizing: border-box
@@ -24,11 +31,12 @@ html
     color-scheme: light
 
 body
-    background: var(--papel)
+    background: var(--fundo)
     color: var(--tinta)
     font-family: var(--texto)
     font-size: 1.0625rem
     line-height: 1.55
+    -webkit-font-smoothing: antialiased
 
 #root
     min-height: 100vh
@@ -43,17 +51,25 @@ img
     max-width: 100%
     display: block
 
+ul, ol
+    list-style: none
+
 h1, h2, h3
-    font-family: var(--titulo)
-    font-weight: 400
+    font-family: var(--serifa)
+    font-weight: 600
     line-height: 1.15
+    letter-spacing: -.012em
+    text-wrap: balance
     overflow-wrap: anywhere
 
 h1
-    font-size: clamp(2rem, 5vw, 3rem)
+    font-size: clamp(1.9rem, 4vw, 2.5rem)
 
 h2
-    font-size: clamp(1.4rem, 3vw, 1.75rem)
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem)
+
+h3
+    font-size: 1.2rem
 
 a
     color: var(--verde)
@@ -64,8 +80,11 @@ button, input, select, textarea
     color: inherit
 
 :focus-visible
-    outline: 3px solid var(--abacaxi)
+    outline: 2px solid var(--verde)
     outline-offset: 2px
+
+::selection
+    background: var(--abacaxi-claro)
 
 .so-leitor
     position: absolute
@@ -79,9 +98,27 @@ button, input, select, textarea
     color: var(--tinta-suave)
     font-size: .95rem
 
+.sobretitulo
+    font-family: var(--texto)
+    font-size: .8rem
+    font-weight: 700
+    letter-spacing: .09em
+    text-transform: uppercase
+    color: var(--tinta-suave)
+
+.icone
+    flex: none
+    width: 1.15em
+    height: 1.15em
+    fill: none
+    stroke: currentColor
+    stroke-width: 1.8
+    stroke-linecap: round
+    stroke-linejoin: round
+
 @media (prefers-reduced-motion: no-preference)
-    .carrossel__trilho
+    .paises
         scroll-behavior: smooth
 
-    .cartao, .botao
-        transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease
+    .cartao, .cartao img, .mosaico img, .botao, .linha
+        transition: transform .2s ease, box-shadow .2s ease, background-color .15s ease, border-color .15s ease

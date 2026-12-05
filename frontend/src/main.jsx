@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 
 import '@fontsource/forum';
-import '@fontsource/bebas-neue';
 import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/source-serif-4';
 import './styles/index.sass';
 
 import App from './App.jsx';

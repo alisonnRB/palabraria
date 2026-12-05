@@ -6,143 +6,297 @@
         left: 1rem
         top: 1rem
         z-index: 50
-        background: var(--abacaxi)
-        color: var(--tinta)
+        background: var(--papel)
         padding: .5rem 1rem
 
+// ---------- cabeçalho ----------
 .topo
-    background: var(--tinta)
-    color: white
+    background: var(--papel)
+    border-bottom: 1px solid var(--linha)
     position: sticky
     top: 0
     z-index: 20
-    border-bottom: 4px solid var(--abacaxi)
 
     &__interno
-        max-width: 72rem
+        max-width: calc(var(--largura) + 2 * var(--margem))
         margin: 0 auto
-        padding: .6rem 1.25rem
+        min-height: 4rem
+        padding: 0 var(--margem)
         display: flex
         align-items: center
-        justify-content: space-between
         flex-wrap: wrap
-        gap: .5rem 1.5rem
+        column-gap: 2rem
 
-    &__menu
+    // Dois níveis de classe para vencer o display de .botao-icone.
+    .topo__menu
         display: none
-        background: none
-        border: 0
-        color: white
-        width: 44px
-        height: 44px
-        cursor: pointer
+        margin-left: auto
 
-        svg
-            width: 28px
-            margin: auto
-            fill: none
-            stroke: currentColor
-            stroke-width: 2
-            stroke-linecap: round
+    &__painel
+        flex: 1
+        display: flex
+        align-items: center
+        gap: 1.25rem
+        min-width: 0
+
+        > .campo-busca
+            flex: 0 1 18rem
+            margin-left: auto
+
+        > .campo-busca ~ .topo__acoes
+            margin-left: 0
+
+    &__acoes
+        display: flex
+        align-items: center
+        gap: .75rem
+        margin-left: auto
 
 .marca
-    display: flex
+    display: inline-flex
     align-items: center
-    gap: .6rem
-    color: white
+    gap: .5rem
+    color: var(--tinta)
     text-decoration: none
-    font-family: var(--titulo)
-    font-size: 1.6rem
+    font-family: var(--marca)
+    font-size: 1.55rem
+    line-height: 1
+
+    img
+        width: 30px
+        height: 30px
 
 .navegacao
     display: flex
-    align-items: center
-    flex-wrap: wrap
-    gap: .25rem
+    align-self: stretch
+    gap: 1.5rem
 
-    a, button
-        color: white
+    a
+        display: flex
+        align-items: center
+        min-height: 4rem
+        color: var(--tinta-suave)
+        text-decoration: none
+        font-weight: 600
+        font-size: 1rem
+        border-bottom: 3px solid transparent
+        border-top: 3px solid transparent
+
+        &:hover
+            color: var(--tinta)
+
+        &.active
+            color: var(--tinta)
+            border-bottom-color: var(--abacaxi)
+
+.menu-conta
+    position: relative
+
+    &__botao
+        display: flex
+        align-items: center
+        gap: .25rem
+        min-height: 44px
         background: none
         border: 0
         cursor: pointer
-        text-decoration: none
-        font-family: var(--rotulo)
-        font-size: 1.15rem
-        letter-spacing: .04em
-        padding: .5rem .8rem
-        border-radius: 999px
+        color: var(--tinta-suave)
 
-        &:hover
-            background: rgba(255, 255, 255, .12)
-
-    a.active
-        color: var(--abacaxi)
-
-    a.navegacao__conta
-        max-width: 14rem
-        overflow: hidden
-        text-overflow: ellipsis
-        white-space: nowrap
-        border: 1px solid rgba(255, 255, 255, .35)
-
-    a.navegacao__entrar
-        background: var(--abacaxi)
-        color: var(--tinta)
-
-@media (max-width: 52rem)
-    .topo__menu
-        display: block
-
-    .navegacao
+    &__lista
         display: none
-        width: 100%
-        flex-direction: column
-        align-items: stretch
-        padding-bottom: .5rem
-
-        a, button
-            text-align: left
-            padding: .75rem
-
-        a.navegacao__conta
-            max-width: none
+        position: absolute
+        right: 0
+        top: calc(100% + .5rem)
+        min-width: 14rem
+        background: var(--papel)
+        border: 1px solid var(--linha)
+        border-radius: var(--raio-grande)
+        box-shadow: var(--sombra)
+        padding: .4rem
 
         &--aberta
             display: flex
-            flex-wrap: nowrap
+            flex-direction: column
+
+        p
+            display: flex
+            flex-direction: column
+            padding: .6rem .75rem
+            margin-bottom: .35rem
+            border-bottom: 1px solid var(--linha)
+            overflow-wrap: anywhere
+
+            span
+                color: var(--tinta-suave)
+                font-size: .9rem
+
+        a, button
+            display: block
+            width: 100%
+            padding: .55rem .75rem
+            border: 0
+            border-radius: var(--raio)
+            background: none
+            color: var(--tinta)
+            text-align: left
+            text-decoration: none
+            cursor: pointer
+
+            &:hover
+                background: var(--fundo)
+
+@media (max-width: 56rem)
+    .topo .topo__menu
+        display: inline-flex
+
+    // Mantém a altura da primeira linha quando o menu aberto quebra para baixo.
+    .topo .marca
+        min-height: 4rem
+
+    .topo__painel
+        display: none
+
+        &--aberto
+            display: flex
+            flex-direction: column
+            align-items: stretch
+            gap: .75rem
+            flex-basis: 100%
+            padding: .5rem 0 1rem
+            border-top: 1px solid var(--linha)
             // Em telas baixas (celular deitado) o menu rola em vez de passar do fim da tela.
             max-height: calc(100vh - 5rem)
             max-height: calc(100dvh - 5rem)
             overflow-y: auto
 
-        > *
-            flex-shrink: 0
+            > *
+                flex: none
 
+        > .campo-busca
+            order: -1
+            margin: 0
+
+    .navegacao
+        flex-direction: column
+        gap: 0
+
+        a
+            min-height: 44px
+            border: 0
+            border-left: 3px solid transparent
+            padding-left: .75rem
+
+            &.active
+                border-left-color: var(--abacaxi)
+
+    .topo__acoes
+        flex-direction: column
+        align-items: stretch
+        margin: 0
+
+    .menu-conta
+        border-top: 1px solid var(--linha)
+        padding-top: .5rem
+
+        &__botao
+            display: none
+
+        &__lista
+            display: flex
+            flex-direction: column
+            position: static
+            border: 0
+            box-shadow: none
+            padding: 0
+
+// ---------- rodapé ----------
 .rodape
-    text-align: center
-    padding: 1.5rem 1rem
-    color: var(--tinta-suave)
     border-top: 1px solid var(--linha)
-    font-size: .9rem
+    background: var(--papel)
 
+    &__interno
+        max-width: calc(var(--largura) + 2 * var(--margem))
+        margin: 0 auto
+        padding: 2rem var(--margem)
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        justify-content: space-between
+        gap: 1rem
+
+    p
+        color: var(--tinta-suave)
+        font-size: .95rem
+
+// ---------- página ----------
 .pagina
     width: 100%
-    max-width: 72rem
+    max-width: calc(var(--largura) + 2 * var(--margem))
     margin: 0 auto
-    padding: clamp(1.25rem, 4vw, 2.5rem) 1.25rem 3rem
+    padding: clamp(1.5rem, 4vw, 2.75rem) var(--margem) 4rem
     display: flex
     flex-direction: column
     gap: 1.5rem
+
+    &--media
+        max-width: 60rem
 
     &--estreita
         max-width: 52rem
 
     &--formulario
-        max-width: 30rem
+        max-width: 32rem
 
-.cabecalho
-    display: flex
-    justify-content: space-between
+    &--inicio
+        gap: clamp(3rem, 7vw, 4.5rem)
+
+.titulo-pagina
+    p
+        color: var(--tinta-suave)
+        margin-top: .25rem
+
+    &--com-acao
+        display: flex
+        flex-wrap: wrap
+        align-items: flex-end
+        justify-content: space-between
+        gap: 1rem
+
+.voltar
+    display: inline-flex
     align-items: center
-    flex-wrap: wrap
-    gap: 1rem
+    align-self: flex-start
+    gap: .25rem
+    color: var(--tinta-suave)
+    text-decoration: none
+    font-weight: 600
+    font-size: .95rem
+
+    &:hover
+        color: var(--tinta)
+
+.secao
+    display: flex
+    flex-direction: column
+    gap: 1.25rem
+    min-width: 0
+
+    &__topo
+        display: flex
+        flex-wrap: wrap
+        align-items: flex-end
+        justify-content: space-between
+        gap: .75rem
+        border-bottom: 1px solid var(--linha)
+        padding-bottom: .75rem
+
+    &__setas
+        display: flex
+        gap: .5rem
+
+.ligacao
+    font-weight: 600
+    text-decoration: none
+
+    &:hover
+        text-decoration: underline

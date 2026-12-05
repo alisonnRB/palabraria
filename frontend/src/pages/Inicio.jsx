@@ -1,71 +1,99 @@
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 
-import Carrossel from '../components/Carrossel.jsx';
+import { urlImagem } from '../api.js';
 import { useAuth } from '../auth.jsx';
+import CampoBusca from '../components/CampoBusca.jsx';
+import CartaoPalavra, { EsqueletoCartoes } from '../components/CartaoPalavra.jsx';
+import { Aviso, Vazio } from '../components/Feedback.jsx';
+import Paises, { fotoDoPais } from '../components/Paises.jsx';
+import { useRecurso } from '../hooks.js';
 
-const imagens = import.meta.glob('../assets/paises/*.webp', { eager: true, import: 'default' });
-
-const PAISES = [
-    ['argentina', 'Argentina', 'Buenos Aires'],
-    ['bolivia', 'Bolívia', 'Sucre'],
-    ['chile', 'Chile', 'Santiago'],
-    ['colombia', 'Colômbia', 'Bogotá'],
-    ['costa-rica', 'Costa Rica', 'São José'],
-    ['cuba', 'Cuba', 'Havana'],
-    ['el-salvador', 'El Salvador', 'São Salvador'],
-    ['equador', 'Equador', 'Quito'],
-    ['espanha', 'Espanha', 'Madri'],
-    ['guatemala', 'Guatemala', 'Cidade da Guatemala'],
-    ['guine-equatorial', 'Guiné Equatorial', 'Malabo'],
-    ['honduras', 'Honduras', 'Tegucigalpa'],
-    ['mexico', 'México', 'Cidade do México'],
-    ['nicaragua', 'Nicarágua', 'Manágua'],
-    ['panama', 'Panamá', 'Cidade do Panamá'],
-    ['paraguai', 'Paraguai', 'Assunção'],
-    ['peru', 'Peru', 'Lima'],
-    ['porto-rico', 'Porto Rico', 'San Juan'],
-    ['republica-dominicana', 'República Dominicana', 'Santo Domingo'],
-    ['uruguai', 'Uruguai', 'Montevidéu'],
-    ['venezuela', 'Venezuela', 'Caracas'],
+const PASSOS = [
+    ['Alunos contribuem', 'Cada palavra chega com tradução, descrição, imagens e expressões do dia a dia.'],
+    ['Professores revisam', 'Professores e bolsistas conferem, ajustam o que for preciso e aprovam.'],
+    ['Todos consultam', 'A palavra entra no dicionário e pode ser buscada em espanhol ou em português.'],
 ];
 
-const SLIDES = PAISES.map(([arquivo, pais, capital]) => ({
-    src: imagens[`../assets/paises/${arquivo}.webp`],
-    alt: `Paisagem: ${pais}`,
-    titulo: pais,
-    subtitulo: capital,
-}));
+/** Mosaico com fotos de palavras; sem palavras suficientes, usa paisagens. */
+function Mosaico({ palavras }) {
+    const ilustradas = palavras.filter((p) => p.imagem1).slice(0, 3);
+
+    if (ilustradas.length < 3) {
+        return (
+            <div className="mosaico" aria-hidden="true">
+                {['guatemala', 'bolivia', 'colombia'].map((foto) => (
+                    <div key={foto}><img src={fotoDoPais(foto)} alt="" /></div>
+                ))}
+            </div>
+        );
+    }
+
+    return (
+        <div className="mosaico">
+            {ilustradas.map((p) => (
+                <Link key={p.id} to={`/palavra/${p.id}`}>
+                    <img src={urlImagem(p.imagem1)} alt="" />
+                    <span>
+                        <strong lang="es">{p.palavra}</strong>
+                        {p.traducao}
+                    </span>
+                </Link>
+            ))}
+        </div>
+    );
+}
 
 export default function Inicio() {
-    const navegar = useNavigate();
     const { usuario } = useAuth();
-
-    const buscar = (e) => {
-        e.preventDefault();
-        const termo = new FormData(e.currentTarget).get('q').trim();
-        navegar(termo ? `/busca?q=${encodeURIComponent(termo)}` : '/busca');
-    };
+    const { dados, erro } = useRecurso('palavras');
+    const palavras = dados?.itens ?? [];
 
     return (
         <>
             <section className="capa">
-                <h1>Palavras que se veem</h1>
-                <p>Um dicionário ilustrado de espanhol, escrito por alunos e revisado por professores e bolsistas.</p>
-                <form role="search" className="busca-grande" onSubmit={buscar}>
-                    <input type="search" name="q" aria-label="Palavra para buscar" placeholder="Busque em espanhol ou português…" maxLength={100} />
-                    <button type="submit" className="botao">Buscar</button>
-                </form>
-                <p className="capa__convite">
-                    {usuario ? (
-                        <Link to="/palavras/nova">Contribuir com uma palavra</Link>
-                    ) : (
-                        <Link to="/busca">Ver todas as palavras</Link>
-                    )}
-                </p>
+                <div className="capa__interno">
+                    <div className="capa__texto">
+                        <p className="sobretitulo">Dicionário ilustrado de espanhol</p>
+                        <h1>Aprenda cada palavra <em>pela imagem.</em></h1>
+                        <p className="capa__resumo">
+                            Um acervo feito em colaboração por alunos e revisado por professores e bolsistas.
+                        </p>
+                        <CampoBusca />
+                    </div>
+                    <Mosaico palavras={palavras} />
+                </div>
             </section>
 
-            <div className="faixa">
-                <Carrossel rotulo="Países onde se fala espanhol" slides={SLIDES} />
+            <div className="pagina pagina--inicio">
+                <section className="secao">
+                    <div className="secao__topo">
+                        <h2>No dicionário</h2>
+                        <Link to="/busca" className="ligacao">Ver todas as palavras</Link>
+                    </div>
+                    <Aviso>{erro}</Aviso>
+                    {!dados && !erro && <EsqueletoCartoes quantidade={4} />}
+                    {dados && !palavras.length && <Vazio>Ainda não há palavras publicadas.</Vazio>}
+                    <div className="grade">
+                        {palavras.slice(0, 8).map((p) => <CartaoPalavra key={p.id} palavra={p} para={`/palavra/${p.id}`} />)}
+                    </div>
+                </section>
+
+                <section className="secao">
+                    <div className="secao__topo">
+                        <h2>Como uma palavra entra</h2>
+                        {usuario && <Link to="/palavras/nova" className="ligacao">Contribuir com uma palavra</Link>}
+                    </div>
+                    <ol className="passos">
+                        {PASSOS.map(([titulo, texto]) => (
+                            <li key={titulo}>
+                                <h3>{titulo}</h3>
+                                <p>{texto}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+
+                <Paises />
             </div>
         </>
     );

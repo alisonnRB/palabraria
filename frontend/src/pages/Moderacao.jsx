@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
-import CartaoPalavra from '../components/CartaoPalavra.jsx';
+import { Miniatura } from '../components/CartaoPalavra.jsx';
 import { Aviso, Carregando, Vazio } from '../components/Feedback.jsx';
+import Icone from '../components/Icone.jsx';
 import { useBuscaPaginada } from '../hooks.js';
 
 const FILAS = { pendentes: 'Aguardando revisão', publicadas: 'Publicadas' };
@@ -14,29 +15,46 @@ export default function Moderacao() {
     const { itens, temMais, carregando, erro, sentinela } = useBuscaPaginada(`moderacao/${fila}`, termo);
 
     return (
-        <div className="pagina">
-            <h1>Moderação</h1>
-            <div className="abas">
-                {Object.entries(FILAS).map(([chave, nome]) => (
-                    <button key={chave} type="button" aria-pressed={chave === fila} onClick={() => setParametros({ fila: chave }, { replace: true })}>
-                        {nome}
-                    </button>
-                ))}
+        <div className="pagina pagina--media">
+            <header className="titulo-pagina">
+                <h1>Moderação</h1>
+                <p>Revise as contribuições antes de publicá-las e mantenha o acervo em ordem.</p>
+            </header>
+
+            <div className="ferramentas">
+                <div className="abas">
+                    {Object.entries(FILAS).map(([chave, nome]) => (
+                        <button key={chave} type="button" aria-pressed={chave === fila} onClick={() => setParametros({ fila: chave }, { replace: true })}>
+                            {nome}
+                        </button>
+                    ))}
+                </div>
+                <div className="campo-busca campo-busca--compacto">
+                    <Icone nome="busca" />
+                    <input type="search" aria-label="Filtrar palavras" placeholder="Filtrar…" value={termo} maxLength={100} onChange={(e) => setTermo(e.target.value)} />
+                </div>
             </div>
-            <input
-                type="search"
-                className="entrada-busca"
-                aria-label="Filtrar palavras"
-                placeholder="Filtrar…"
-                value={termo}
-                maxLength={100}
-                onChange={(e) => setTermo(e.target.value)}
-            />
 
             <Aviso>{erro}</Aviso>
-            <div className="grade">
-                {itens.map((p) => <CartaoPalavra key={p.id} palavra={p} para={`/moderacao/${fila}/${p.id}`} />)}
-            </div>
+            {itens.length > 0 && (
+                <ul className="lista">
+                    {itens.map((p) => (
+                        <li key={p.id}>
+                            <Link to={`/moderacao/${fila}/${p.id}`} className="linha">
+                                <div className="linha__imagem"><Miniatura palavra={p} /></div>
+                                <div className="linha__texto">
+                                    <p className="linha__titulo">
+                                        <strong lang="es">{p.palavra}</strong>
+                                        <span>{p.traducao}</span>
+                                    </p>
+                                    <p className="linha__resumo">{p.descricao}</p>
+                                </div>
+                                <Icone nome="direita" />
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            )}
 
             {carregando && <Carregando />}
             {!carregando && !erro && !itens.length && (

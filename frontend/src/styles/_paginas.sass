@@ -1,131 +1,268 @@
+// ---------- início ----------
 .capa
-    background: var(--tinta)
-    color: white
-    text-align: center
-    padding: clamp(2rem, 6vw, 4rem) 1.25rem
+    background: var(--papel)
+    border-bottom: 1px solid var(--linha)
+
+    &__interno
+        max-width: calc(var(--largura) + 2 * var(--margem))
+        margin: 0 auto
+        padding: clamp(2.5rem, 6vw, 5rem) var(--margem)
+        display: grid
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr)
+        align-items: center
+        gap: clamp(2rem, 5vw, 4rem)
 
     h1
-        font-size: clamp(2.5rem, 8vw, 4.5rem)
-        color: var(--abacaxi)
+        font-size: clamp(2.3rem, 5vw, 3.6rem)
+        margin: .75rem 0 1rem
 
-    > p
-        max-width: 36rem
-        margin: .75rem auto 0
+        em
+            font-style: normal
+            background: linear-gradient(transparent 68%, var(--abacaxi) 68%, var(--abacaxi) 92%, transparent 92%)
 
-    &__convite a
-        color: white
+    &__resumo
+        color: var(--tinta-suave)
+        font-size: 1.2rem
+        max-width: 30rem
+        margin-bottom: 1.75rem
 
-.busca-grande
-    display: flex
-    flex-wrap: wrap
+.mosaico
+    display: grid
+    grid-template-columns: 1.25fr 1fr
+    grid-template-rows: repeat(2, minmax(0, 1fr))
     gap: .75rem
-    max-width: 36rem
-    margin: 1.75rem auto 0
+    height: clamp(16rem, 34vw, 25rem)
 
-    input
-        flex: 1 1 14rem
-        width: auto
-        color: var(--tinta)
-        border-radius: 999px
+    > *
+        position: relative
+        overflow: hidden
+        border-radius: var(--raio-grande)
+        color: white
+        text-decoration: none
 
-    .botao
-        flex: 1 0 auto
-        background: var(--abacaxi)
-        border-color: var(--abacaxi)
-        color: var(--tinta)
+        &:first-child
+            grid-row: span 2
 
-    @media (min-width: 32rem)
+    img
+        position: absolute
+        inset: 0
+        width: 100%
+        height: 100%
+        object-fit: cover
+
+    a:hover img
+        transform: scale(1.04)
+
+    span
+        position: absolute
+        inset: auto 0 0
+        display: flex
+        flex-direction: column
+        padding: 2.5rem .9rem .7rem
+        background: linear-gradient(transparent, rgba(0, 0, 0, .72))
+        font-size: .9rem
+        line-height: 1.3
+
+        strong
+            font-family: var(--serifa)
+            font-size: 1.35rem
+
+@media (max-width: 52rem)
+    .capa__interno
+        grid-template-columns: minmax(0, 1fr)
+
+    .mosaico
+        height: clamp(14rem, 60vw, 22rem)
+
+@media (max-width: 30rem)
+    .capa .campo-busca
+        flex-wrap: wrap
+        padding: 5px
+
+        > .icone
+            margin-left: .6rem
+
         .botao
-            flex-grow: 0
+            flex-basis: 100%
 
-.faixa
-    border-top: 4px solid var(--abacaxi)
+.passos
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr))
+    gap: 1.25rem
+    counter-reset: passo
 
-.entrada-busca
-    border-radius: 999px !important
+    li
+        counter-increment: passo
 
+        &::before
+            content: counter(passo)
+            display: grid
+            place-items: center
+            width: 2.2rem
+            height: 2.2rem
+            margin-bottom: .75rem
+            border-radius: 50%
+            background: var(--abacaxi-claro)
+            font-family: var(--serifa)
+            font-weight: 700
+
+    p
+        color: var(--tinta-suave)
+        margin-top: .3rem
+
+.paises
+    display: grid
+    grid-auto-flow: column
+    grid-auto-columns: clamp(11rem, 22vw, 14rem)
+    gap: 1rem
+    overflow-x: auto
+    scroll-snap-type: x mandatory
+    scrollbar-width: thin
+    padding-bottom: .75rem
+
+    li
+        scroll-snap-align: start
+        display: flex
+        flex-direction: column
+        min-width: 0
+
+    img
+        width: 100%
+        aspect-ratio: 4 / 3
+        object-fit: cover
+        border-radius: var(--raio-grande)
+        margin-bottom: .5rem
+
+    strong
+        font-family: var(--serifa)
+        font-size: 1.05rem
+
+    span
+        color: var(--tinta-suave)
+        font-size: .92rem
+
+// ---------- busca e moderação ----------
 .sentinela
     height: 1px
 
-.secao
-    display: flex
-    flex-direction: column
-    gap: 1rem
-
 .contagem
     font-family: var(--texto)
-    font-size: 1rem
+    font-size: .95rem
+    font-weight: 600
     color: var(--tinta-suave)
+    margin-left: .25rem
 
-.grade--usuarios
-    grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr))
-
-.cartao-usuario
-    background: var(--folha)
-    border: 1px solid var(--linha)
-    border-radius: var(--raio)
-    padding: 1.25rem
+.ferramentas
     display: flex
-    flex-direction: column
+    flex-wrap: wrap
     justify-content: space-between
-    gap: 1rem
+    gap: .75rem
 
-.verbete
-    gap: 2rem
+    .campo-busca
+        flex: 0 1 18rem
 
-    .carrossel
-        --altura: clamp(15rem, 55vh, 28rem)
+@media (max-width: 40rem)
+    .ferramentas .campo-busca
+        flex-basis: 100%
+
+.abas
+    display: inline-flex
+    flex-wrap: wrap
+    gap: 2px
+    padding: 3px
+    background: #edebe4
+    border-radius: calc(var(--raio) + 3px)
+
+    button
+        min-height: 36px
+        padding: .25rem .9rem
+        border: 0
         border-radius: var(--raio)
+        background: transparent
+        color: var(--tinta-suave)
+        font-weight: 600
+        font-size: .95rem
+        cursor: pointer
 
-        img
-            object-fit: contain
+        &[aria-pressed='true']
+            background: var(--papel)
+            color: var(--tinta)
+            box-shadow: 0 1px 3px rgba(26, 25, 20, .14)
 
-    &__titulo
+// ---------- verbete ----------
+.verbete
+    display: grid
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr)
+    align-items: start
+    gap: clamp(1.5rem, 5vw, 3.5rem)
+
+    &--sem-imagem
+        grid-template-columns: minmax(0, 46rem)
+
+    &__texto
         display: flex
         flex-direction: column
-        gap: .35rem
-        border-bottom: 3px double var(--tinta)
-        padding-bottom: 1.25rem
-
-        h1
-            font-size: clamp(2.5rem, 8vw, 4rem)
-
-    &__traducao
-        font-size: 1.4rem
-        color: var(--verde)
+        gap: 2rem
+        min-width: 0
         overflow-wrap: anywhere
+
+        > header
+            border-bottom: 1px solid var(--linha)
+            padding-bottom: 1.5rem
+
+    h1
+        font-size: clamp(2.6rem, 6vw, 4rem)
+        margin-top: .6rem
 
     &__transcricao
         color: var(--tinta-suave)
-        overflow-wrap: anywhere
+        font-family: var(--serifa)
+        font-size: 1.15rem
+
+    &__traducao
+        margin-top: .9rem
+        font-size: 1.5rem
+        font-weight: 600
+        color: var(--verde)
+
+        span
+            display: block
+            font-size: .85rem
+            font-weight: 400
+            color: var(--tinta-suave)
 
     &__descricao
-        margin-top: .75rem
-        padding-left: 1.25rem
-        border-left: 4px solid var(--abacaxi)
-        font-size: 1.2rem
+        margin-top: .6rem
+        font-family: var(--serifa)
+        font-size: 1.22rem
+        line-height: 1.6
         white-space: pre-line
-        overflow-wrap: anywhere
+
+@media (max-width: 52rem)
+    .verbete
+        grid-template-columns: minmax(0, 1fr)
 
 .expressoes
-    display: flex
-    flex-direction: column
-    gap: 1rem
-    margin-top: 1rem
+    margin-top: .6rem
+    counter-reset: expressao
 
-    blockquote
-        max-width: 85%
-        background: var(--folha)
-        border: 1px solid var(--linha)
-        border-radius: 22px 22px 22px 4px
-        padding: 1rem 1.4rem
-        box-shadow: var(--sombra)
-        overflow-wrap: anywhere
+    li
+        counter-increment: expressao
+        display: flex
+        gap: .9rem
+        padding: .75rem 0
+        font-family: var(--serifa)
+        font-style: italic
+        font-size: 1.12rem
 
-        &:nth-child(even)
-            align-self: flex-end
-            border-radius: 22px 22px 4px 22px
-            background: var(--abacaxi-claro)
+        & + li
+            border-top: 1px solid var(--linha)
+
+        &::before
+            content: counter(expressao)
+            font-style: normal
+            font-weight: 700
+            color: var(--verde)
 
 .barra-moderacao
     display: flex
@@ -133,67 +270,146 @@
     align-items: center
     flex-wrap: wrap
     gap: 1rem
+    padding: .9rem 1.1rem
+    border-radius: var(--raio-grande)
+    border: 1px solid #efd67e
+    background: var(--abacaxi-claro)
 
-.barra-salvar
-    position: sticky
-    bottom: 0
-    margin-top: 1.5rem
-    padding: 1rem 0
-    background: var(--papel)
-    border-top: 1px solid var(--linha)
-    display: flex
-    flex-direction: column
-    align-items: flex-end
-    gap: .75rem
+    &--publicadas
+        border-color: #bfd8c8
+        background: var(--verde-claro)
 
-    .aviso
+    p
+        display: flex
+        flex-direction: column
+        line-height: 1.35
+
+@media (max-width: 34rem)
+    .barra-moderacao .acoes
         width: 100%
 
-.pagina--estreita form
-    h2
-        margin: 2rem 0 1rem
+        .botao
+            flex: 1
+            padding-inline: .6rem
 
-    .aviso
-        margin-top: 1rem
-
-.abas
-    display: flex
-    flex-wrap: wrap
-    gap: .5rem
-
-    button
-        min-height: 44px
-        padding: .4rem 1.2rem
-        border: 2px solid var(--tinta)
-        border-radius: 999px
-        background: transparent
-        cursor: pointer
-
-        &[aria-pressed='true']
-            background: var(--tinta)
-            color: white
-
-.etapas
+// ---------- login ----------
+.entrada
     display: grid
-    grid-template-columns: repeat(3, 1fr)
-    gap: .5rem
-    list-style: none
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    max-width: 58rem
+    width: calc(100% - 2 * var(--margem))
+    margin: clamp(1.5rem, 6vh, 4rem) auto
+    background: var(--papel)
+    border: 1px solid var(--linha)
+    border-radius: var(--raio-grande)
+    overflow: hidden
+    box-shadow: var(--sombra)
+
+    &__foto
+        position: relative
+        min-height: 30rem
+        color: white
+
+        img
+            position: absolute
+            inset: 0
+            width: 100%
+            height: 100%
+            object-fit: cover
+
+        p
+            position: absolute
+            inset: auto 0 0
+            padding: 4rem 1.75rem 1.5rem
+            background: linear-gradient(transparent, rgba(0, 0, 0, .75))
+
+            strong
+                display: block
+                font-family: var(--serifa)
+                font-size: 2rem
+
+    &__formulario
+        display: flex
+        flex-direction: column
+        justify-content: center
+        gap: 1.1rem
+        padding: clamp(1.5rem, 5vw, 3rem)
+
+@media (max-width: 48rem)
+    .entrada
+        grid-template-columns: minmax(0, 1fr)
+        max-width: 28rem
+
+        &__foto
+            display: none
+
+// ---------- cadastro em etapas ----------
+.etapas
+    display: flex
     counter-reset: etapa
 
     li
         counter-increment: etapa
-        border-top: 6px solid var(--linha)
-        padding-top: .4rem
-        font-family: var(--rotulo)
-        font-size: 1.1rem
+        flex: 1
+        display: flex
+        align-items: center
+        gap: .6rem
+        font-weight: 600
         color: var(--tinta-suave)
+        min-width: 0
+
+        &:not(:last-child)::after
+            content: ''
+            flex: 1
+            height: 1px
+            margin-right: .6rem
+            background: var(--linha-forte)
+
+        &:last-child
+            flex: none
 
         &::before
-            content: counter(etapa) '. '
+            content: counter(etapa)
+            flex: none
+            display: grid
+            place-items: center
+            width: 2rem
+            height: 2rem
+            border-radius: 50%
+            border: 1px solid var(--linha-forte)
+            background: var(--papel)
+            font-size: .95rem
 
-        &.feita
+        &.feita::before
+            content: '✓'
             border-color: var(--verde)
+            background: var(--verde-claro)
+            color: var(--verde)
 
         &[aria-current='step']
-            border-color: var(--abacaxi)
             color: var(--tinta)
+
+            &::before
+                border-color: var(--verde)
+                background: var(--verde)
+                color: white
+
+@media (max-width: 30rem)
+    .etapas li
+        font-size: .9rem
+        gap: .35rem
+
+.barra-salvar
+    position: sticky
+    bottom: 0
+    z-index: 5
+    padding: .9rem 0
+    background: var(--fundo)
+    border-top: 1px solid var(--linha)
+    display: flex
+    flex-direction: column
+    align-items: flex-end
+    gap: .6rem
+
+    .aviso
+        width: 100%

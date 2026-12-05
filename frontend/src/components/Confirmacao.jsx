@@ -29,10 +29,10 @@ export default function Confirmacao({ titulo, children, rotulo, perigo = false, 
             <p>{children}</p>
             <Aviso>{erro}</Aviso>
             <div className="acoes">
-                <button type="button" className="botao botao--claro" onClick={() => dialogo.current.close()}>
+                <button type="button" className="botao botao--secundario" onClick={() => dialogo.current.close()}>
                     Cancelar
                 </button>
-                <button type="button" className={perigo ? 'botao botao--perigo' : 'botao'} disabled={ocupado} onClick={confirmar}>
+                <button type="button" className={perigo ? 'botao botao--perigo-cheio' : 'botao'} disabled={ocupado} onClick={confirmar}>
                     {rotulo}
                 </button>
             </div>

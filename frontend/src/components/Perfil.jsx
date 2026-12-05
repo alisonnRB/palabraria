@@ -1,17 +1,31 @@
-import admin from '../assets/perfis/admin.webp';
-import instituicao from '../assets/perfis/instituicao.webp';
-import moderador from '../assets/perfis/moderador.webp';
 import { NOMES_DE_NIVEL } from '../auth.jsx';
 
-const IMAGENS = { admin, moderador, instituicao };
+/** Iniciais no lugar de foto: "exemplo.turma" vira "ET". */
+export function Avatar({ nome, grande = false }) {
+    const iniciais = nome
+        .split(/[\s._@-]+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((parte) => parte.charAt(0).toUpperCase())
+        .join('');
+    return (
+        <span className={grande ? 'avatar avatar--grande' : 'avatar'} aria-hidden="true">
+            {iniciais}
+        </span>
+    );
+}
 
-export default function Perfil({ usuario, titulo: Titulo = 'h2' }) {
+export function Nivel({ tipo }) {
+    return <span className={`selo selo--${tipo}`}>{NOMES_DE_NIVEL[tipo] ?? tipo}</span>;
+}
+
+export default function Perfil({ usuario }) {
     return (
         <div className="perfil">
-            <img src={IMAGENS[usuario.tipo] ?? instituicao} alt="" width="72" height="72" />
+            <Avatar nome={usuario.user} grande />
             <div>
-                <Titulo>{usuario.user}</Titulo>
-                <p className="etiqueta">{NOMES_DE_NIVEL[usuario.tipo] ?? usuario.tipo}</p>
+                <h1>{usuario.user}</h1>
+                <Nivel tipo={usuario.tipo} />
             </div>
         </div>
     );

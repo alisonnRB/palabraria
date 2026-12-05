@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router';
 
-import logo from '../assets/abacaxiBlack.png';
 import { useAuth } from '../auth.jsx';
 import { Aviso } from '../components/Feedback.jsx';
+import { fotoDoPais } from '../components/Paises.jsx';
 
 export default function Login() {
     const { usuario, entrar } = useAuth();
@@ -28,10 +28,20 @@ export default function Login() {
     };
 
     return (
-        <div className="pagina pagina--formulario">
-            <form className="painel" onSubmit={enviar}>
-                <img src={logo} alt="" width="64" height="64" className="painel__logo" />
-                <h1>Entrar</h1>
+        <div className="entrada">
+            <div className="entrada__foto" aria-hidden="true">
+                <img src={fotoDoPais('guatemala')} alt="" />
+                <p>
+                    <strong lang="es">atardecer</strong>
+                    entardecer · fim da tarde, quando o sol se põe
+                </p>
+            </div>
+
+            <form className="entrada__formulario" onSubmit={enviar}>
+                <header>
+                    <h1>Entrar</h1>
+                    <p className="discreto">Acesse para contribuir e moderar o dicionário.</p>
+                </header>
 
                 <label className="campo">
                     <span>Usuário</span>

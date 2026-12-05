@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { api } from '../api.js';
 import { NOMES_DE_NIVEL, useAuth } from '../auth.jsx';
 import { Aviso } from '../components/Feedback.jsx';
+import Icone from '../components/Icone.jsx';
 
 export default function UsuarioNovo() {
     const { usuario } = useAuth();
@@ -30,8 +31,14 @@ export default function UsuarioNovo() {
 
     return (
         <div className="pagina pagina--formulario">
-            <form className="painel" onSubmit={enviar}>
+            <Link to="/usuarios" className="voltar">
+                <Icone nome="esquerda" />
+                Usuários
+            </Link>
+            <header className="titulo-pagina">
                 <h1>Novo usuário</h1>
+            </header>
+            <form className="painel" onSubmit={enviar}>
                 <label className="campo">
                     <span>Usuário</span>
                     <input type="text" name="user" autoComplete="off" autoCapitalize="none" required minLength={3} maxLength={60} />
@@ -48,8 +55,10 @@ export default function UsuarioNovo() {
                     </select>
                 </label>
                 <Aviso>{erro}</Aviso>
-                <button type="submit" className="botao" disabled={ocupado}>Cadastrar</button>
-                <Link to="/usuarios" className="discreto">Cancelar</Link>
+                <div className="acoes">
+                    <Link to="/usuarios" className="botao botao--secundario">Cancelar</Link>
+                    <button type="submit" className="botao" disabled={ocupado}>Cadastrar</button>
+                </div>
             </form>
         </div>
     );

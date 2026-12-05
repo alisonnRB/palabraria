@@ -29,7 +29,7 @@ function TrocaDeSenha() {
     };
 
     return (
-        <details className="painel painel--largo">
+        <details className="painel painel--recolhivel">
             <summary>Alterar senha</summary>
             <form onSubmit={enviar}>
                 <label className="campo">
@@ -58,7 +58,7 @@ export default function Conta() {
 
     return (
         <div className="pagina">
-            <Perfil usuario={usuario} titulo="h1" />
+            <Perfil usuario={usuario} />
             <TrocaDeSenha />
             <Aviso>{erro}</Aviso>
             {dados ? <Contribuicoes aprovadas={dados.aprovadas} pendentes={dados.pendentes} /> : !erro && <Carregando />}

@@ -1,53 +1,99 @@
+// ---------- botões ----------
 .botao
     display: inline-flex
     justify-content: center
     align-items: center
+    gap: .45rem
     min-height: 44px
-    padding: .55rem 1.4rem
-    border: 2px solid var(--tinta)
-    border-radius: 999px
-    background: var(--tinta)
+    padding: .5rem 1.15rem
+    border: 1px solid var(--verde)
+    border-radius: var(--raio)
+    background: var(--verde)
     color: white
-    font-family: var(--rotulo)
-    font-size: 1.15rem
-    letter-spacing: .05em
+    font-weight: 600
+    line-height: 1.2
     text-decoration: none
+    white-space: nowrap
     cursor: pointer
 
     &:hover:not(:disabled)
-        transform: translateY(-1px)
-        box-shadow: var(--sombra)
+        background: var(--verde-escuro)
+        border-color: var(--verde-escuro)
 
     &:disabled
         opacity: .45
         cursor: not-allowed
 
-    &--claro
-        background: transparent
+    &--pequeno
+        min-height: 38px
+        padding: .3rem .85rem
+        font-size: .95rem
+
+    &--secundario, &--perigo
+        background: var(--papel)
+        border-color: var(--linha-forte)
         color: var(--tinta)
 
+        &:hover:not(:disabled)
+            background: var(--fundo)
+            border-color: var(--tinta-suave)
+
     &--perigo
-        background: transparent
-        border-color: var(--perigo)
         color: var(--perigo)
+
+        &:hover:not(:disabled)
+            background: var(--perigo-claro)
+            border-color: var(--perigo)
+
+    &--perigo-cheio
+        background: var(--perigo)
+        border-color: var(--perigo)
+
+        &:hover:not(:disabled)
+            background: #861f15
+            border-color: #861f15
+
+.botao-icone
+    display: inline-flex
+    justify-content: center
+    align-items: center
+    width: 44px
+    height: 44px
+    background: none
+    border: 0
+    border-radius: var(--raio)
+    font-size: 1.25rem
+    cursor: pointer
+
+    &--contorno
+        border: 1px solid var(--linha-forte)
+        background: var(--papel)
+        font-size: 1rem
 
 .acoes
     display: flex
     flex-wrap: wrap
-    gap: .75rem
+    gap: .6rem
     justify-content: flex-end
 
     &--entre
         justify-content: space-between
-        margin-top: 1.5rem
+        padding-top: 1.25rem
+        border-top: 1px solid var(--linha)
 
+// ---------- campos ----------
 input[type='text'], input[type='password'], input[type='search'], select, textarea
     width: 100%
     min-height: 46px
-    padding: .6rem 1rem
-    border: 1px solid #bdb49b
+    padding: .55rem .85rem
+    border: 1px solid var(--linha-forte)
     border-radius: var(--raio)
-    background: var(--folha)
+    background: var(--papel)
+
+    &:focus
+        outline: 3px solid var(--verde-claro)
+        outline-offset: 0
+        border-color: var(--verde)
 
 textarea
     resize: vertical
@@ -55,11 +101,12 @@ textarea
 .campo
     display: flex
     flex-direction: column
-    gap: .3rem
+    gap: .35rem
     text-align: left
 
     > span
         font-weight: 600
+        font-size: .95rem
 
     small
         color: var(--tinta-suave)
@@ -69,41 +116,75 @@ textarea
     align-items: center
     gap: .5rem
     cursor: pointer
+    font-size: .95rem
 
     input
         width: 18px
         height: 18px
-        accent-color: var(--tinta)
+        accent-color: var(--verde)
 
 .grade-campos
     display: grid
     grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr))
-    gap: 1rem
+    gap: 1.1rem
 
     &__inteira
         grid-column: 1 / -1
 
+.campo-busca
+    display: flex
+    align-items: center
+    gap: .6rem
+    width: 100%
+    min-height: 56px
+    padding: 5px 5px 5px 1rem
+    background: var(--papel)
+    border: 1px solid var(--linha-forte)
+    border-radius: var(--raio-grande)
+
+    &:focus-within
+        border-color: var(--verde)
+        box-shadow: 0 0 0 3px var(--verde-claro)
+
+    > .icone
+        color: var(--tinta-suave)
+
+    input[type='search']
+        flex: 1
+        min-width: 0
+        min-height: 44px
+        padding: 0
+        border: 0
+        background: none
+        outline: 0
+
+    &--compacto
+        min-height: 40px
+        padding: 0 .75rem
+        border-radius: var(--raio)
+
+        input[type='search']
+            min-height: 38px
+            font-size: 1rem
+
+// ---------- superfícies ----------
 .painel
-    background: var(--folha)
+    background: var(--papel)
     border: 1px solid var(--linha)
-    border-radius: calc(var(--raio) * 1.5)
-    box-shadow: var(--sombra)
-    padding: clamp(1.25rem, 5vw, 2.25rem)
+    border-radius: var(--raio-grande)
+    padding: clamp(1.1rem, 4vw, 1.75rem)
     display: flex
     flex-direction: column
-    gap: 1rem
-    text-align: center
+    gap: 1.1rem
 
-    .campo, .marcador
-        text-align: left
+    &--centro
+        text-align: center
+        align-items: stretch
+        margin-top: 2rem
 
-    &__logo
-        margin: 0 auto
-
-    &--largo
+    &--recolhivel
         display: block
-        text-align: left
-        padding: 1rem 1.25rem
+        padding: .9rem 1.25rem
 
         summary
             cursor: pointer
@@ -120,26 +201,35 @@ textarea
             .campo
                 width: 100%
 
+.formulario-secoes
+    display: flex
+    flex-direction: column
+    gap: 1.25rem
+
 .aviso
     padding: .7rem 1rem
     border-radius: var(--raio)
-    border-left: 5px solid
+    border: 1px solid
     text-align: left
+    font-size: .98rem
 
     &--erro
-        background: #fbe9e6
+        background: var(--perigo-claro)
+        border-color: #eec3bd
         color: var(--perigo)
 
     &--sucesso
-        background: #e5f2e8
-        color: var(--verde)
+        background: var(--verde-claro)
+        border-color: #bfd8c8
+        color: var(--verde-escuro)
 
 .vazio
     text-align: center
     color: var(--tinta-suave)
-    padding: 2rem 1rem
-    border: 2px dashed var(--linha)
-    border-radius: var(--raio)
+    padding: 3rem 1rem
+    background: var(--papel)
+    border: 1px dashed var(--linha-forte)
+    border-radius: var(--raio-grande)
 
 .carregando
     display: flex
@@ -147,75 +237,123 @@ textarea
     padding: 2rem
 
 .giro
-    width: 42px
-    height: 42px
+    width: 34px
+    height: 34px
     border-radius: 50%
-    border: 5px solid var(--linha)
-    border-top-color: var(--tinta)
-    animation: girar 1s linear infinite
+    border: 3px solid var(--linha)
+    border-top-color: var(--verde)
+    animation: girar .9s linear infinite
 
 @keyframes girar
     to
         transform: rotate(1turn)
 
-.etiqueta
+.selo
     display: inline-block
-    list-style: none
-    background: var(--abacaxi-claro)
+    align-self: flex-start
+    padding: .1rem .6rem
     border-radius: 999px
-    padding: .1rem .8rem
-    font-size: .9rem
+    border: 1px solid var(--linha)
+    background: var(--fundo)
+    font-size: .82rem
+    font-weight: 600
+    line-height: 1.5
     overflow-wrap: anywhere
+
+    &--admin
+        background: var(--abacaxi-claro)
+        border-color: #efd67e
+
+    &--moderador
+        background: var(--verde-claro)
+        border-color: #bfd8c8
+        color: var(--verde-escuro)
 
 .etiquetas
     display: flex
     flex-wrap: wrap
-    gap: .5rem
+    gap: .4rem
 
+.avatar
+    flex: none
+    display: inline-grid
+    place-items: center
+    width: 38px
+    height: 38px
+    border-radius: 50%
+    background: var(--abacaxi-claro)
+    color: var(--tinta)
+    font-size: .9rem
+    font-weight: 700
+
+    &--grande
+        width: 68px
+        height: 68px
+        font-size: 1.4rem
+
+.perfil
+    display: flex
+    align-items: center
+    gap: 1rem
+    min-width: 0
+
+    > div
+        min-width: 0
+
+    h1
+        font-size: clamp(1.35rem, 5.5vw, 2.2rem)
+
+// ---------- cartões ----------
 .grade
     display: grid
-    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr))
+    grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr))
     gap: 1.25rem
-    list-style: none
+
+    &:empty
+        display: none
 
 .cartao
     display: flex
     flex-direction: column
     min-width: 0
     overflow: hidden
-    background: var(--folha)
+    background: var(--papel)
     border: 1px solid var(--linha)
-    border-radius: var(--raio)
+    border-radius: var(--raio-grande)
     color: inherit
     text-decoration: none
 
     &:is(a):hover
-        transform: translateY(-3px)
+        border-color: var(--linha-forte)
         box-shadow: var(--sombra)
+        transform: translateY(-2px)
+
+        img
+            transform: scale(1.03)
 
     &__imagem
         aspect-ratio: 4 / 3
-        background: var(--abacaxi-claro)
+        overflow: hidden
+        background: var(--verde-claro)
         display: grid
+        grid-template: 100% / 100%
         place-items: center
 
         img
-            grid-area: 1 / 1
             width: 100%
             height: 100%
-            min-height: 0
             object-fit: cover
 
         span
-            font-family: var(--titulo)
-            font-size: 5rem
-            text-transform: uppercase
+            font-family: var(--serifa)
+            font-size: 4.5rem
+            color: var(--verde)
 
     &__texto
-        padding: .9rem 1rem 1.1rem
+        padding: .85rem 1rem 1rem
 
         h3
-            font-size: 1.6rem
+            font-size: 1.35rem
 
         p
             overflow-wrap: anywhere
@@ -225,71 +363,169 @@ textarea
         font-weight: 600
 
     &__descricao
+        margin-top: .35rem
         color: var(--tinta-suave)
+        font-size: .95rem
         display: -webkit-box
         -webkit-box-orient: vertical
-        -webkit-line-clamp: 3
-        line-clamp: 3
+        -webkit-line-clamp: 2
+        line-clamp: 2
         overflow: hidden
 
-.carrossel
-    position: relative
-    overflow: hidden
-    background: var(--tinta)
+    &--esqueleto
+        .cartao__imagem
+            background: #eeece5
 
-    &__trilho
-        display: flex
-        overflow-x: auto
-        scroll-snap-type: x mandatory
-        scrollbar-width: none
+        i
+            display: block
+            height: .9rem
+            margin-top: .6rem
+            border-radius: 4px
+            background: #eeece5
 
-        &::-webkit-scrollbar
+            &:first-child
+                width: 55%
+                height: 1.2rem
+                margin-top: .2rem
+
+// No celular, duas colunas só com imagem, palavra e tradução.
+@media (max-width: 34rem)
+    .grade
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: .75rem
+
+    .cartao
+        &__texto
+            padding: .6rem .7rem .75rem
+
+            h3
+                font-size: 1.1rem
+
+        &__descricao
             display: none
 
-    &__slide
-        flex: 0 0 100%
-        scroll-snap-align: start
-        position: relative
-        height: var(--altura, clamp(16rem, 55vh, 34rem))
+// ---------- listas ----------
+.lista
+    background: var(--papel)
+    border: 1px solid var(--linha)
+    border-radius: var(--raio-grande)
+    overflow: hidden
+
+    > li + li
+        border-top: 1px solid var(--linha)
+
+.linha
+    display: flex
+    align-items: center
+    gap: 1rem
+    padding: .9rem 1.1rem
+    color: inherit
+    text-decoration: none
+    min-width: 0
+
+    &:is(a):hover
+        background: var(--fundo)
+
+    > .icone
+        color: var(--tinta-suave)
+
+    &__imagem
+        flex: none
+        width: 6rem
+        aspect-ratio: 4 / 3
+        overflow: hidden
+        border-radius: var(--raio)
+        background: var(--verde-claro)
+        display: grid
+        grid-template: 100% / 100%
+        place-items: center
 
         img
             width: 100%
             height: 100%
             object-fit: cover
 
-        figcaption
-            position: absolute
-            inset: auto 0 0
-            padding: 3rem 1.25rem 3.5rem
-            background: linear-gradient(transparent, rgba(0, 0, 0, .75))
-            color: white
-            text-align: center
+        span
+            font-family: var(--serifa)
+            font-size: 2rem
+            color: var(--verde)
+
+    &__texto
+        flex: 1
+        min-width: 0
+        overflow-wrap: anywhere
+
+    &__titulo
+        display: flex
+        flex-wrap: wrap
+        align-items: baseline
+        column-gap: .6rem
+
+        strong
+            font-family: var(--serifa)
+            font-size: 1.25rem
+
+        span
+            color: var(--verde)
+            font-weight: 600
+
+    &__resumo
+        color: var(--tinta-suave)
+        font-size: .95rem
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+
+    &--usuario
+        flex-wrap: wrap
+
+        .linha__texto
             display: flex
-            flex-direction: column
-            font-family: var(--rotulo)
-            letter-spacing: .05em
+            flex-wrap: wrap
+            align-items: center
+            gap: .25rem .75rem
+            flex-basis: 10rem
 
-            strong
-                font-size: clamp(1.8rem, 5vw, 3rem)
-                font-weight: 400
-                line-height: 1.1
+        .selo
+            align-self: center
 
-            span
-                font-size: 1.2rem
-                color: var(--abacaxi)
+        .acoes
+            margin-left: auto
+
+@media (max-width: 30rem)
+    .linha__imagem
+        width: 4.5rem
+
+// ---------- galeria ----------
+.galeria
+    min-width: 0
+
+    &__principal
+        position: relative
+        aspect-ratio: 4 / 3
+        max-height: 70vh
+        width: 100%
+        background: #efede6
+        border-radius: var(--raio-grande)
+        overflow: hidden
+
+        img
+            width: 100%
+            height: 100%
+            object-fit: contain
 
     &__seta
         position: absolute
         top: 50%
         translate: 0 -50%
-        width: 46px
-        height: 46px
-        border-radius: 50%
+        display: grid
+        place-items: center
+        width: 42px
+        height: 42px
         border: 0
-        background: rgba(255, 255, 255, .85)
-        color: #17150f
-        font-size: 1.9rem
-        line-height: 1
+        border-radius: 50%
+        background: rgba(255, 255, 255, .92)
+        box-shadow: var(--sombra)
         cursor: pointer
 
         &--anterior
@@ -298,30 +534,40 @@ textarea
         &--proxima
             right: .75rem
 
-    &__controles
-        position: absolute
-        bottom: .6rem
-        right: .75rem
+    &__miniaturas
         display: flex
-        gap: .5rem
-        align-items: center
-        font-size: .85rem
-        color: white
-
-        span, button
-            background: rgba(0, 0, 0, .6)
-            border-radius: 999px
-            padding: .2rem .8rem
+        flex-wrap: wrap
+        gap: .6rem
+        margin-top: .75rem
 
         button
-            border: 0
-            color: white
+            width: 5rem
+            aspect-ratio: 4 / 3
+            padding: 0
+            border: 2px solid transparent
+            border-radius: var(--raio)
+            overflow: hidden
+            background: none
             cursor: pointer
+            opacity: .65
 
+            &:hover
+                opacity: 1
+
+            &[aria-current='true']
+                border-color: var(--verde)
+                opacity: 1
+
+        img
+            width: 100%
+            height: 100%
+            object-fit: cover
+
+// ---------- envio de imagens ----------
 .imagens
     display: grid
     grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr))
-    gap: 1rem
+    gap: .9rem
     margin-top: .75rem
 
     &__espaco
@@ -331,12 +577,15 @@ textarea
         place-items: center
         overflow: hidden
         cursor: pointer
-        background: var(--folha)
-        border: 2px dashed #bdb49b
+        background: var(--fundo)
+        border: 1px dashed var(--linha-forte)
         border-radius: var(--raio)
 
+        &:hover
+            border-color: var(--verde)
+
         &:focus-within
-            outline: 3px solid var(--abacaxi)
+            outline: 2px solid var(--verde)
 
         > img
             position: absolute
@@ -345,51 +594,33 @@ textarea
             height: 100%
             object-fit: cover
 
-        > span[aria-hidden]
-            font-size: 3rem
+        > .icone
+            font-size: 2rem
             color: var(--tinta-suave)
 
     &__legenda
         position: absolute
         inset: auto 0 0
         padding: .3rem
-        background: rgba(23, 21, 15, .75)
+        background: rgba(26, 25, 20, .72)
         color: white
         text-align: center
-        font-size: .85rem
+        font-size: .8rem
 
+// ---------- diálogo ----------
 .dialogo
     margin: auto
     width: min(28rem, calc(100vw - 2rem))
     border: 0
-    border-radius: var(--raio)
+    border-radius: var(--raio-grande)
     padding: 1.5rem
     color: var(--tinta)
     box-shadow: var(--sombra)
 
     &::backdrop
-        background: rgba(23, 21, 15, .65)
+        background: rgba(26, 25, 20, .55)
 
     p
-        margin: .75rem 0 1.25rem
+        margin: .6rem 0 1.4rem
+        color: var(--tinta-suave)
         overflow-wrap: anywhere
-
-.perfil
-    display: flex
-    align-items: center
-    gap: 1rem
-    min-width: 0
-
-    img
-        flex: none
-        width: 72px
-        height: 72px
-        border-radius: 50%
-        border: 3px solid var(--abacaxi)
-        object-fit: cover
-
-    > div
-        min-width: 0
-
-    h2
-        font-size: 1.4rem

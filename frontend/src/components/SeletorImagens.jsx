@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { urlImagem } from '../api.js';
 import { Aviso } from './Feedback.jsx';
+import Icone from './Icone.jsx';
 
 const TIPOS = ['image/jpeg', 'image/png', 'image/webp'];
 const MAXIMO = 6 * 1024 * 1024;
@@ -14,7 +15,7 @@ function Espaco({ numero, arquivo, existente, onEscolher }) {
 
     return (
         <label className="imagens__espaco">
-            {imagem ? <img src={imagem} alt={`Imagem ${numero}`} /> : <span aria-hidden="true">+</span>}
+            {imagem ? <img src={imagem} alt={`Imagem ${numero}`} /> : <Icone nome="imagem" />}
             <span className="imagens__legenda">{imagem ? 'Trocar' : 'Adicionar'} imagem {numero}</span>
             <input
                 type="file"

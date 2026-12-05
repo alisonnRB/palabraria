@@ -8,5 +8,6 @@ export default defineConfig({
     plugins: [react()],
     // Nada de arquivos embutidos como data:, o que permite uma política de segurança (CSP) restrita.
     build: { assetsInlineLimit: 0 },
-    server: { proxy: { '/api': api, '/uploads': api } },
+    // changeOrigin: false mantém o Host original, que a API compara com o Origin.
+    server: { proxy: { '/api': { target: api, changeOrigin: false }, '/uploads': { target: api, changeOrigin: false } } },
 });

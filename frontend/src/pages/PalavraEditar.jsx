@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router';
 import { api } from '../api.js';
 import { CamposExtras, CamposPrincipais, VAZIA } from '../components/CamposPalavra.jsx';
 import { Aviso, Carregando } from '../components/Feedback.jsx';
+import Icone from '../components/Icone.jsx';
 import SeletorImagens from '../components/SeletorImagens.jsx';
 import { useRecurso } from '../hooks.js';
 
@@ -37,13 +38,19 @@ function Formulario({ palavra, caminho, onSalvo }) {
     };
 
     return (
-        <form onSubmit={enviar}>
-            <h2>Palavra</h2>
-            <CamposPrincipais valores={valores} onChange={mudar} />
-            <h2>Imagens</h2>
-            <SeletorImagens arquivos={imagens} existentes={palavra} onChange={setImagens} />
-            <h2>Outros</h2>
-            <CamposExtras valores={valores} onChange={mudar} />
+        <form className="formulario-secoes" onSubmit={enviar}>
+            <section className="painel">
+                <h2>Palavra</h2>
+                <CamposPrincipais valores={valores} onChange={mudar} />
+            </section>
+            <section className="painel">
+                <h2>Imagens</h2>
+                <SeletorImagens arquivos={imagens} existentes={palavra} onChange={setImagens} />
+            </section>
+            <section className="painel">
+                <h2>Transcrição e expressões</h2>
+                <CamposExtras valores={valores} onChange={mudar} />
+            </section>
             <div className="barra-salvar">
                 <Aviso tipo={mensagem.tipo}>{mensagem.texto}</Aviso>
                 <button type="submit" className="botao" disabled={ocupado}>{ocupado ? 'Salvando…' : 'Salvar alterações'}</button>
@@ -59,8 +66,13 @@ export default function PalavraEditar() {
 
     return (
         <div className="pagina pagina--estreita">
-            <p><Link to={`/moderacao/${fila}/${id}`}>‹ Voltar à palavra</Link></p>
-            <h1>Alterar palavra</h1>
+            <Link to={`/moderacao/${fila}/${id}`} className="voltar">
+                <Icone nome="esquerda" />
+                Voltar à palavra
+            </Link>
+            <header className="titulo-pagina">
+                <h1>Alterar palavra</h1>
+            </header>
             <Aviso>{erro}</Aviso>
             {!dados && !erro && <Carregando />}
             {dados && <Formulario key={dados.id} palavra={dados} caminho={caminho} onSalvo={recarregar} />}

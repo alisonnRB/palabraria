@@ -86,14 +86,14 @@ export default function PalavraNova() {
     if (criada) {
         return (
             <div className="pagina pagina--formulario">
-                <div className="painel">
+                <div className="painel painel--centro">
                     <h1>Palavra cadastrada!</h1>
                     <p>
                         {criada.fila === 'pendentes'
                             ? 'Ela vai aparecer no dicionário depois da revisão.'
                             : 'Ela já está disponível no dicionário.'}
                     </p>
-                    {criada.fila === 'publicadas' && <Link to={`/palavra/${criada.id}`} className="botao botao--claro">Ver palavra</Link>}
+                    {criada.fila === 'publicadas' && <Link to={`/palavra/${criada.id}`} className="botao botao--secundario">Ver palavra</Link>}
                     <button type="button" className="botao" onClick={recomecar}>Cadastrar outra</button>
                     <Link to="/" className="discreto">Voltar ao início</Link>
                 </div>
@@ -103,7 +103,10 @@ export default function PalavraNova() {
 
     return (
         <div className="pagina pagina--estreita">
-            <h1>Cadastrar palavra</h1>
+            <header className="titulo-pagina">
+                <h1>Nova palavra</h1>
+                <p>O texto fica salvo como rascunho neste aparelho enquanto você preenche.</p>
+            </header>
             <ol className="etapas">
                 {ETAPAS.map((nome, i) => (
                     <li key={nome} aria-current={i === etapa ? 'step' : undefined} className={i < etapa ? 'feita' : undefined}>
@@ -112,7 +115,7 @@ export default function PalavraNova() {
                 ))}
             </ol>
 
-            <form onSubmit={enviar} noValidate>
+            <form className="painel" onSubmit={enviar} noValidate>
                 {etapa === 0 && (
                     <CamposPrincipais valores={valores} onChange={mudar} avisoPalavra={duplicada ? 'Essa palavra já foi catalogada.' : undefined} />
                 )}
@@ -121,7 +124,7 @@ export default function PalavraNova() {
 
                 <Aviso>{erro}</Aviso>
                 <div className="acoes acoes--entre">
-                    <button type="button" className="botao botao--claro" disabled={etapa === 0} onClick={() => { setErro(''); setEtapa(etapa - 1); }}>
+                    <button type="button" className="botao botao--secundario" disabled={etapa === 0} onClick={() => { setErro(''); setEtapa(etapa - 1); }}>
                         Voltar
                     </button>
                     <button type="submit" className="botao" disabled={ocupado}>
