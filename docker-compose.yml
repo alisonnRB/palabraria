@@ -28,13 +28,15 @@ services:
     build: ./backend
     restart: unless-stopped
     environment:
+      APP_KEY: ${APP_KEY:?rode ./configurar.sh para criar o arquivo .env}
       DB_HOST: db
-      DB_NAME: palabraria
-      DB_USER: palabraria
+      DB_DATABASE: palabraria
+      DB_USERNAME: palabraria
       DB_PASSWORD: ${DB_PASSWORD:?rode ./configurar.sh para criar o arquivo .env}
       ADMIN_USER: ${ADMIN_USER:-admin}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      EXEMPLOS_SENHA: ${EXEMPLOS_SENHA:-}
     volumes:
       - uploads:/var/uploads
     depends_on:

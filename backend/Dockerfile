@@ -1,3 +1,11 @@
+FROM composer:2 AS dependencias
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist --ignore-platform-req=ext-*
+COPY app app
+COPY database database
+RUN composer dump-autoload --no-dev --no-scripts --optimize
+
 FROM php:8.5-fpm-alpine
 
 RUN apk add --no-cache libpng libjpeg-turbo libwebp \
@@ -10,13 +18,24 @@ RUN apk add --no-cache libpng libjpeg-turbo libwebp \
 COPY php.ini "$PHP_INI_DIR/conf.d/zz-palabraria.ini"
 
 WORKDIR /app
-COPY bin bin
+COPY artisan composer.json ./
+COPY app app
+COPY bootstrap bootstrap
+COPY config config
 COPY database database
+COPY lang lang
 COPY public public
-COPY src src
+COPY routes routes
+COPY --from=dependencias /app/vendor vendor
 
-# O volume de imagens herda este dono na primeira vez que é criado.
-RUN mkdir -p /var/uploads && chown www-data:www-data /var/uploads
+# Os caches do framework são gerados agora, porque o sistema de arquivos fica somente leitura.
+RUN mkdir -p /tmp/storage/framework/views \
+    && LARAVEL_STORAGE_PATH=/tmp/storage php artisan package:discover \
+    && LARAVEL_STORAGE_PATH=/tmp/storage php artisan route:cache \
+    && rm -rf /tmp/storage \
+    && mkdir -p /var/uploads && chown www-data:www-data /var/uploads
+
+ENV LARAVEL_STORAGE_PATH=/tmp/storage
 
 USER www-data
-CMD ["sh", "-c", "php bin/preparar.php && exec php-fpm"]
+CMD ["sh", "-c", "mkdir -p /tmp/storage/framework/views && php artisan migrate --force && php artisan db:seed --class=AdminInicialSeeder --force && exec php-fpm"]

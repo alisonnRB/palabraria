@@ -13,7 +13,26 @@ docker compose up -d --build
 
 Acesse <http://localhost:8080>. O usuário e a senha do primeiro administrador estão no arquivo `.env`. **Troque a senha em "Minha conta" (clique no seu nome) logo no primeiro acesso.**
 
-Para parar: `docker compose down`. Os dados continuam guardados nos volumes. **`docker compose down -v` apaga o banco e as imagens.**
+## Dados de exemplo
+
+Cria 14 palavras publicadas, 4 aguardando moderação (todas com imagens) e três contas:
+
+| Conta | Nível |
+|---|---|
+| `exemplo.professora` | moderador |
+| `exemplo.bolsista` | moderador |
+| `exemplo.turma` | instituição |
+
+```sh
+docker compose exec api php artisan db:seed --class=ExemplosSeeder --force
+docker compose exec api php artisan exemplos:remover     # apaga contas, palavras e imagens de exemplo
+```
+
+A senha das três contas é a variável `EXEMPLOS_SENHA` do `.env`. Rodar de novo substitui os exemplos (inclusive o que tiver sido cadastrado por essas contas). **Remova-os antes de publicar o site.**
+
+## Parar
+
+`docker compose down`. Os dados continuam guardados nos volumes. **`docker compose down -v` apaga o banco e as imagens.**
 
 ## Colocar no ar
 
@@ -42,13 +61,13 @@ docker compose up -d --build --wait
 docker compose cp /caminho/do/htdocs/src/drawble/palavras/. api:/var/uploads/
 ```
 
-As contas e senhas antigas continuam valendo (o hash é atualizado no primeiro login). A versão antiga aceitava qualquer extensão de arquivo no envio de imagens: confira se a pasta antiga contém só imagens antes de copiar.
+As migrations ajustam as tabelas importadas na inicialização. As contas e senhas antigas continuam valendo (o hash é atualizado no primeiro login). A versão antiga aceitava qualquer extensão de arquivo no envio de imagens: confira se a pasta antiga contém só imagens antes de copiar.
 
 ## Manutenção
 
 ```sh
 # esqueci a senha (gera uma nova e mostra no terminal)
-docker compose exec api php bin/redefinir-senha.php admin
+docker compose exec api php artisan usuario:redefinir-senha admin
 
 # cópia de segurança do banco e das imagens
 docker compose exec -T db sh -c 'mariadb-dump -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' > backup.sql
@@ -68,7 +87,7 @@ Não troque `DB_PASSWORD` no `.env` depois da primeira inicialização sem troca
 | Pasta | Conteúdo |
 |---|---|
 | `frontend/` | React 19 + Vite + Sass, servido pelo Caddy (`Caddyfile`) |
-| `backend/` | API em PHP 8.5, sem dependências externas (`public/index.php` lista as rotas) |
+| `backend/` | API em Laravel 13 (PHP 8.5), em MVC: models Eloquent, controllers, migrations e seeders ([detalhes](backend/README.md)) |
 | `tests/` | teste de ponta a ponta de login, permissões e uploads |
 
 O Compose sobe três serviços: `web` (único com porta aberta), `api` e `db` (MariaDB, sem acesso externo).

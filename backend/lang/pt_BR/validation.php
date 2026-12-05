@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'required' => 'Preencha o campo: :attribute.',
+    'string' => 'Campo inválido: :attribute.',
+    'in' => 'Escolha uma opção válida em: :attribute.',
+    'file' => 'Envio inválido em: :attribute.',
+    'uploaded' => 'Não foi possível receber :attribute. Cada imagem pode ter no máximo 6 MB.',
+    'different' => 'A nova senha precisa ser diferente da atual.',
+    'regex' => 'O usuário deve ter de 3 a 60 letras, números, espaços ou . _ - @',
+    'max' => [
+        'string' => 'O campo :attribute aceita no máximo :max caracteres.',
+        'file' => 'Cada imagem pode ter no máximo 6 MB.',
+    ],
+    'attributes' => [
+        'user' => 'usuário',
+        'senha' => 'senha',
+        'atual' => 'senha atual',
+        'nova' => 'nova senha',
+        'tipo' => 'permissão',
+        'palavra' => 'palavra em espanhol',
+        'traducao' => 'palavra em português',
+        'descricao' => 'descrição',
+        'classificacao1' => 'campo semântico',
+        'classificacao2' => 'segundo campo semântico',
+        'transcricao' => 'transcrição fonética',
+        'expressao1' => 'expressão 1',
+        'expressao2' => 'expressão 2',
+        'expressao3' => 'expressão 3',
+        'expressao4' => 'expressão 4',
+        'imagem1' => 'imagem 1',
+        'imagem2' => 'imagem 2',
+        'imagem3' => 'imagem 3',
+        'imagem4' => 'imagem 4',
+        'imagem5' => 'imagem 5',
+        'imagem6' => 'imagem 6',
+    ],
+];

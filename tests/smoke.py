@@ -105,6 +105,8 @@ for nome, tipo in (("moderadora", "moderador"), ("aluno1", "instituicao")):
     confere(f"cria {tipo}", s == 200, r)
 s, _ = admin.pedir("POST", "/api/usuarios", {"user": "fraco", "senha": "12345", "tipo": "instituicao"})
 confere("senha curta recusada", s == 422, s)
+s, r = admin.pedir("POST", "/api/usuarios", {"user": "x"})
+confere("erro de validação em português", s == 422 and ("Preencha" in r["erro"] or "usuário" in r["erro"]), r)
 s, _ = admin.pedir("POST", "/api/usuarios", {"user": "ALUNO1", "senha": SENHA, "tipo": "instituicao"})
 confere("usuário duplicado recusado", s == 409, s)
 confere("mod entra", mod.entrar("moderadora", SENHA)[0] == 200)
@@ -121,6 +123,8 @@ confere("mod não exclui admin", mod.pedir("DELETE", f"/api/usuarios/{ids['admin
 
 print("Palavras e uploads")
 campos = {"palavra": "piña", "traducao": "abacaxi", "descricao": "Fruta <tropical>"}
+s, r = anon.pedir("GET", "/api/palavras/999999")
+confere("404 sem detalhes internos", s == 404 and set(r) == {"erro"} and "Model" not in r["erro"], r)
 confere("visitante não cadastra", anon.pedir("POST", "/api/palavras", campos, arquivos={})[0] == 401)
 s, r = aluno.pedir("POST", "/api/palavras", campos, arquivos={"imagem1": ("shell.php", b"<?php system($_GET[1]); ?>")})
 confere("script disfarçado de imagem é recusado", s == 422, (s, r))
@@ -162,7 +166,11 @@ s, _ = aluno.pedir("POST", "/api/conta/senha", {"atual": "errada", "nova": "outr
 confere("troca exige a senha atual", s == 422, s)
 antigo = aluno.cookie
 s, r = aluno.pedir("POST", "/api/conta/senha", {"atual": SENHA, "nova": "outra frase longa 99"})
-confere("troca a senha e renova a sessão", s == 200 and aluno.cookie != antigo, (s, r))
+confere("troca a senha", s == 200, (s, r))
+velho = Cliente()
+velho.cookie = antigo
+confere("identificador antigo da sessão deixa de valer", velho.pedir("GET", "/api/sessao")[1]["usuario"] is None)
+confere("quem trocou continua conectado", aluno.pedir("GET", "/api/sessao")[1]["usuario"] is not None)
 confere("outros aparelhos são desconectados", outro.pedir("GET", "/api/sessao")[1]["usuario"] is None)
 guardado = mod.cookie
 confere("logout", mod.pedir("DELETE", "/api/sessao")[0] == 200)
