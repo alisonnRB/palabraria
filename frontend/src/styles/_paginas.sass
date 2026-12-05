@@ -1,0 +1,199 @@
+.capa
+    background: var(--tinta)
+    color: white
+    text-align: center
+    padding: clamp(2rem, 6vw, 4rem) 1.25rem
+
+    h1
+        font-size: clamp(2.5rem, 8vw, 4.5rem)
+        color: var(--abacaxi)
+
+    > p
+        max-width: 36rem
+        margin: .75rem auto 0
+
+    &__convite a
+        color: white
+
+.busca-grande
+    display: flex
+    flex-wrap: wrap
+    gap: .75rem
+    max-width: 36rem
+    margin: 1.75rem auto 0
+
+    input
+        flex: 1 1 14rem
+        width: auto
+        color: var(--tinta)
+        border-radius: 999px
+
+    .botao
+        flex: 1 0 auto
+        background: var(--abacaxi)
+        border-color: var(--abacaxi)
+        color: var(--tinta)
+
+    @media (min-width: 32rem)
+        .botao
+            flex-grow: 0
+
+.faixa
+    border-top: 4px solid var(--abacaxi)
+
+.entrada-busca
+    border-radius: 999px !important
+
+.sentinela
+    height: 1px
+
+.secao
+    display: flex
+    flex-direction: column
+    gap: 1rem
+
+.contagem
+    font-family: var(--texto)
+    font-size: 1rem
+    color: var(--tinta-suave)
+
+.grade--usuarios
+    grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr))
+
+.cartao-usuario
+    background: var(--folha)
+    border: 1px solid var(--linha)
+    border-radius: var(--raio)
+    padding: 1.25rem
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+    gap: 1rem
+
+.verbete
+    gap: 2rem
+
+    .carrossel
+        --altura: clamp(15rem, 55vh, 28rem)
+        border-radius: var(--raio)
+
+        img
+            object-fit: contain
+
+    &__titulo
+        display: flex
+        flex-direction: column
+        gap: .35rem
+        border-bottom: 3px double var(--tinta)
+        padding-bottom: 1.25rem
+
+        h1
+            font-size: clamp(2.5rem, 8vw, 4rem)
+
+    &__traducao
+        font-size: 1.4rem
+        color: var(--verde)
+        overflow-wrap: anywhere
+
+    &__transcricao
+        color: var(--tinta-suave)
+        overflow-wrap: anywhere
+
+    &__descricao
+        margin-top: .75rem
+        padding-left: 1.25rem
+        border-left: 4px solid var(--abacaxi)
+        font-size: 1.2rem
+        white-space: pre-line
+        overflow-wrap: anywhere
+
+.expressoes
+    display: flex
+    flex-direction: column
+    gap: 1rem
+    margin-top: 1rem
+
+    blockquote
+        max-width: 85%
+        background: var(--folha)
+        border: 1px solid var(--linha)
+        border-radius: 22px 22px 22px 4px
+        padding: 1rem 1.4rem
+        box-shadow: var(--sombra)
+        overflow-wrap: anywhere
+
+        &:nth-child(even)
+            align-self: flex-end
+            border-radius: 22px 22px 4px 22px
+            background: var(--abacaxi-claro)
+
+.barra-moderacao
+    display: flex
+    justify-content: space-between
+    align-items: center
+    flex-wrap: wrap
+    gap: 1rem
+
+.barra-salvar
+    position: sticky
+    bottom: 0
+    margin-top: 1.5rem
+    padding: 1rem 0
+    background: var(--papel)
+    border-top: 1px solid var(--linha)
+    display: flex
+    flex-direction: column
+    align-items: flex-end
+    gap: .75rem
+
+    .aviso
+        width: 100%
+
+.pagina--estreita form
+    h2
+        margin: 2rem 0 1rem
+
+    .aviso
+        margin-top: 1rem
+
+.abas
+    display: flex
+    flex-wrap: wrap
+    gap: .5rem
+
+    button
+        min-height: 44px
+        padding: .4rem 1.2rem
+        border: 2px solid var(--tinta)
+        border-radius: 999px
+        background: transparent
+        cursor: pointer
+
+        &[aria-pressed='true']
+            background: var(--tinta)
+            color: white
+
+.etapas
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: .5rem
+    list-style: none
+    counter-reset: etapa
+
+    li
+        counter-increment: etapa
+        border-top: 6px solid var(--linha)
+        padding-top: .4rem
+        font-family: var(--rotulo)
+        font-size: 1.1rem
+        color: var(--tinta-suave)
+
+        &::before
+            content: counter(etapa) '. '
+
+        &.feita
+            border-color: var(--verde)
+
+        &[aria-current='step']
+            border-color: var(--abacaxi)
+            color: var(--tinta)

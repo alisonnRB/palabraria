@@ -1,0 +1,87 @@
+// Identidade: tinta preta e abacaxi (amarelo e verde) sobre papel de dicionário.
+:root
+    --tinta: #17150f
+    --tinta-suave: #5d584a
+    --papel: #faf6ec
+    --folha: #ffffff
+    --linha: #e4ddca
+    --abacaxi: #f2b807
+    --abacaxi-claro: #fdf0c2
+    --verde: #26623a
+    --perigo: #a4271c
+    --raio: 14px
+    --sombra: 0 1px 2px rgba(23, 21, 15, .06), 0 8px 24px rgba(23, 21, 15, .08)
+    --titulo: 'Forum', Georgia, serif
+    --rotulo: 'Bebas Neue', Impact, sans-serif
+    --texto: 'Source Sans 3 Variable', system-ui, sans-serif
+
+*, *::before, *::after
+    box-sizing: border-box
+    margin: 0
+    padding: 0
+
+html
+    color-scheme: light
+
+body
+    background: var(--papel)
+    color: var(--tinta)
+    font-family: var(--texto)
+    font-size: 1.0625rem
+    line-height: 1.55
+
+#root
+    min-height: 100vh
+    min-height: 100dvh
+    display: flex
+    flex-direction: column
+
+main
+    flex: 1
+
+img
+    max-width: 100%
+    display: block
+
+h1, h2, h3
+    font-family: var(--titulo)
+    font-weight: 400
+    line-height: 1.15
+    overflow-wrap: anywhere
+
+h1
+    font-size: clamp(2rem, 5vw, 3rem)
+
+h2
+    font-size: clamp(1.4rem, 3vw, 1.75rem)
+
+a
+    color: var(--verde)
+    text-underline-offset: 3px
+
+button, input, select, textarea
+    font: inherit
+    color: inherit
+
+:focus-visible
+    outline: 3px solid var(--abacaxi)
+    outline-offset: 2px
+
+.so-leitor
+    position: absolute
+    width: 1px
+    height: 1px
+    overflow: hidden
+    clip-path: inset(50%)
+    white-space: nowrap
+
+.discreto
+    color: var(--tinta-suave)
+    font-size: .95rem
+
+@media (prefers-reduced-motion: no-preference)
+    .carrossel__trilho
+        scroll-behavior: smooth
+
+    .cartao, .botao
+        transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease

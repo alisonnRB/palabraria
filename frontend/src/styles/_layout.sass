@@ -1,0 +1,148 @@
+.pular
+    position: absolute
+    left: -9999px
+
+    &:focus
+        left: 1rem
+        top: 1rem
+        z-index: 50
+        background: var(--abacaxi)
+        color: var(--tinta)
+        padding: .5rem 1rem
+
+.topo
+    background: var(--tinta)
+    color: white
+    position: sticky
+    top: 0
+    z-index: 20
+    border-bottom: 4px solid var(--abacaxi)
+
+    &__interno
+        max-width: 72rem
+        margin: 0 auto
+        padding: .6rem 1.25rem
+        display: flex
+        align-items: center
+        justify-content: space-between
+        flex-wrap: wrap
+        gap: .5rem 1.5rem
+
+    &__menu
+        display: none
+        background: none
+        border: 0
+        color: white
+        width: 44px
+        height: 44px
+        cursor: pointer
+
+        svg
+            width: 28px
+            margin: auto
+            fill: none
+            stroke: currentColor
+            stroke-width: 2
+            stroke-linecap: round
+
+.marca
+    display: flex
+    align-items: center
+    gap: .6rem
+    color: white
+    text-decoration: none
+    font-family: var(--titulo)
+    font-size: 1.6rem
+
+.navegacao
+    display: flex
+    align-items: center
+    flex-wrap: wrap
+    gap: .25rem
+
+    a, button
+        color: white
+        background: none
+        border: 0
+        cursor: pointer
+        text-decoration: none
+        font-family: var(--rotulo)
+        font-size: 1.15rem
+        letter-spacing: .04em
+        padding: .5rem .8rem
+        border-radius: 999px
+
+        &:hover
+            background: rgba(255, 255, 255, .12)
+
+    a.active
+        color: var(--abacaxi)
+
+    a.navegacao__conta
+        max-width: 14rem
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+        border: 1px solid rgba(255, 255, 255, .35)
+
+    a.navegacao__entrar
+        background: var(--abacaxi)
+        color: var(--tinta)
+
+@media (max-width: 52rem)
+    .topo__menu
+        display: block
+
+    .navegacao
+        display: none
+        width: 100%
+        flex-direction: column
+        align-items: stretch
+        padding-bottom: .5rem
+
+        a, button
+            text-align: left
+            padding: .75rem
+
+        a.navegacao__conta
+            max-width: none
+
+        &--aberta
+            display: flex
+            flex-wrap: nowrap
+            // Em telas baixas (celular deitado) o menu rola em vez de passar do fim da tela.
+            max-height: calc(100vh - 5rem)
+            max-height: calc(100dvh - 5rem)
+            overflow-y: auto
+
+        > *
+            flex-shrink: 0
+
+.rodape
+    text-align: center
+    padding: 1.5rem 1rem
+    color: var(--tinta-suave)
+    border-top: 1px solid var(--linha)
+    font-size: .9rem
+
+.pagina
+    width: 100%
+    max-width: 72rem
+    margin: 0 auto
+    padding: clamp(1.25rem, 4vw, 2.5rem) 1.25rem 3rem
+    display: flex
+    flex-direction: column
+    gap: 1.5rem
+
+    &--estreita
+        max-width: 52rem
+
+    &--formulario
+        max-width: 30rem
+
+.cabecalho
+    display: flex
+    justify-content: space-between
+    align-items: center
+    flex-wrap: wrap
+    gap: 1rem

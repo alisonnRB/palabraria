@@ -1,0 +1,7 @@
+.env
+.git-antigo/
+*.sql.gz
+backup*.sql
+backup-imagens/
+node_modules/
+dist/
