@@ -6,7 +6,7 @@ COPY app app
 COPY database database
 RUN composer dump-autoload --no-dev --no-scripts --optimize
 
-FROM php:8.5-fpm-alpine
+FROM php:8.5-fpm-alpine AS producao
 
 RUN apk add --no-cache libpng libjpeg-turbo libwebp \
     && apk add --no-cache --virtual .build $PHPIZE_DEPS libpng-dev libjpeg-turbo-dev libwebp-dev \
@@ -39,3 +39,13 @@ ENV LARAVEL_STORAGE_PATH=/tmp/storage
 
 USER www-data
 CMD ["sh", "-c", "mkdir -p /tmp/storage/framework/views && php artisan migrate --force && php artisan db:seed --class=AdminInicialSeeder --force && exec php-fpm"]
+
+# Hospedagem de um container só (ex.: Render): nginx entrega /api (via php-fpm) e /uploads,
+# escutando na porta da variável PORT. O docker-compose usa o estágio "producao".
+FROM producao AS render
+USER root
+RUN apk add --no-cache nginx && mkdir -p /run/nginx
+COPY docker/render-nginx.conf /etc/nginx/http.d/default.conf
+COPY docker/render-start.sh /usr/local/bin/render-start
+RUN chmod +x /usr/local/bin/render-start
+CMD ["render-start"]

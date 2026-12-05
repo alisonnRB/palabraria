@@ -21,10 +21,32 @@ class ExigirMesmaOrigem
             if ($origem = $request->header('Origin')) {
                 $partes = parse_url($origem) ?: [];
                 $host = ($partes['host'] ?? '').(isset($partes['port']) ? ':'.$partes['port'] : '');
-                abort_unless(strcasecmp($host, (string) $request->header('Host')) === 0, 403, 'Origem não permitida.');
+                abort_unless($this->hostPermitido($host, $request), 403, 'Origem não permitida.');
             }
         }
 
         return $next($request);
+    }
+
+    /**
+     * O host da origem precisa ser o que o navegador acessou: o cabeçalho Host ou, atrás de
+     * um proxy confiável (ex.: o Vercel encaminhando /api para a hospedagem da API), o
+     * X-Forwarded-Host. ORIGENS_PERMITIDAS libera hosts extras, separados por vírgula.
+     */
+    private function hostPermitido(string $host, Request $request): bool
+    {
+        $permitidos = [
+            (string) $request->header('Host'),
+            $request->getHttpHost(),
+            ...array_map('trim', explode(',', (string) env('ORIGENS_PERMITIDAS', ''))),
+        ];
+
+        foreach ($permitidos as $permitido) {
+            if ($permitido !== '' && strcasecmp($host, $permitido) === 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

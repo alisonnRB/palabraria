@@ -1,0 +1,43 @@
+# Blueprint do Render: a API (Laravel) num container só, com nginx + php-fpm.
+# O front (frontend/) é publicado no Vercel, que encaminha /api e /uploads para cá
+# (ver frontend/vercel.json): assim tudo fica na mesma origem e o cookie de sessão funciona.
+services:
+  - type: web
+    name: palabraria-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      # Banco compatível com MySQL (TiDB Cloud): preencha no painel do Render.
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_DATABASE
+        value: palabraria
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MYSQL_ATTR_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Recria as contas e palavras de exemplo a cada inicialização (o disco é temporário).
+      - key: EXEMPLOS_NA_INICIALIZACAO
+        value: "true"
+      - key: EXEMPLOS_SENHA
+        sync: false

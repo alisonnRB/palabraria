@@ -28,9 +28,7 @@ export async function api(caminho, { metodo = 'GET', corpo, signal } = {}) {
         if (resposta.status === 401 && caminho !== 'sessao') {
             window.dispatchEvent(new Event(EVENTO_SESSAO_EXPIRADA));
         }
-        const erro = new Error(
-            dados?.erro ?? (resposta.status === 413 ? 'Os arquivos enviados são grandes demais.' : 'Algo deu errado.'),
-        );
+        const erro = new Error(dados?.erro ?? mensagemSemCorpo(resposta.status));
         erro.status = resposta.status;
         throw erro;
     }
@@ -39,3 +37,11 @@ export async function api(caminho, { metodo = 'GET', corpo, signal } = {}) {
 }
 
 export const urlImagem = (nome) => `/uploads/${encodeURIComponent(nome)}`;
+
+/** Mensagem para respostas sem o JSON da API (vindas do proxy ou da hospedagem). */
+function mensagemSemCorpo(status) {
+    if (status === 413) return 'Os arquivos enviados são grandes demais.';
+    // Em hospedagem gratuita o servidor "dorme" sem uso e leva até um minuto para voltar.
+    if ([502, 503, 504].includes(status)) return 'O servidor está acordando. Tente de novo em alguns segundos.';
+    return 'Algo deu errado.';
+}

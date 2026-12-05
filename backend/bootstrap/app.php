@@ -26,6 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trimStrings(except: ['senha', 'atual', 'nova']);
         $middleware->redirectGuestsTo(fn () => null);
 
+        // Atrás de proxies (Caddy local, ou Vercel + balanceador na hospedagem): IP, host e
+        // HTTPS reais do visitante vêm nos cabeçalhos X-Forwarded-*.
+        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*'));
+
         // A ordem importa: recusa origem estranha antes de abrir a sessão.
         $middleware->group('api', [
             ExigirMesmaOrigem::class,

@@ -25,7 +25,9 @@ services:
     networks: [frente]
 
   api:
-    build: ./backend
+    build:
+      context: ./backend
+      target: producao
     restart: unless-stopped
     environment:
       APP_KEY: ${APP_KEY:?rode ./configurar.sh para criar o arquivo .env}
